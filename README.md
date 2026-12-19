@@ -1,10 +1,11 @@
 # InsightSocial agent skills
 
 Official [Agent Skills](https://agentskills.io) for the [InsightSocial API](https://www.insightsocial.app/docs) -
-public data from 61 platforms through one key: TikTok, LinkedIn, X/Twitter, YouTube, Reddit,
+public data from 106 platforms through one key: TikTok, LinkedIn, X/Twitter, YouTube, Reddit,
 Pinterest, Bluesky, Telegram, Twitch, Douyin, Xiaohongshu, Weibo, Substack, Nextdoor and other
-social networks, plus GitHub, Hacker News, Product Hunt, Stack Overflow, Wikipedia, Google News and
-Trends, Yahoo Finance, Polymarket, the App Store, Steam, Yelp, Shopify stores and more. Profiles,
+social networks, plus Amazon, Google Play, the App Store, Trustpilot, Yelp, Tripadvisor, Airbnb,
+job boards, Zillow, GitHub, Hacker News, Product Hunt, Stack Overflow, Wikipedia, Google News and
+Trends, Yahoo Finance, Polymarket and more. Profiles,
 posts, comments, followers, reviews, search, ads and transcripts as clean JSON, **one key, one
 credit balance, priced per call, failed calls free.**
 

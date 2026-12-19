@@ -6,14 +6,14 @@
     "url": "https://www.insightsocial.app"
   },
   "metadata": {
-    "description": "Official InsightSocial plugin marketplace - agent access to public data from 61 platforms.",
-    "version": "0.5.1"
+    "description": "Official InsightSocial plugin marketplace - agent access to public data from 106 platforms.",
+    "version": "0.5.2"
   },
   "plugins": [
     {
       "name": "insightsocial",
       "source": "./",
-      "description": "Public data from 61 platforms through one API: TikTok, LinkedIn, X/Twitter, YouTube, Reddit, Bluesky, Douyin, Xiaohongshu, Weibo and other social networks, plus GitHub, Hacker News, Product Hunt, the App Store, Yahoo Finance, Google Trends and more. Profiles, posts, comments, followers, reviews, search, ads and transcripts as clean JSON. One key, one credit balance, priced per call, failed calls free."
+      "description": "Public data from 106 platforms through one API: TikTok, LinkedIn, X/Twitter, YouTube, Reddit, Bluesky, Douyin, Xiaohongshu, Weibo and other social networks, plus Amazon, Google Play, the App Store, Trustpilot, Yelp, Tripadvisor, Airbnb, job boards, Zillow, GitHub, Hacker News, Product Hunt, Yahoo Finance, Google Trends and more. Profiles, posts, comments, followers, reviews, search, ads and transcripts as clean JSON. One key, one credit balance, priced per call, failed calls free."
     }
   ]
 }
