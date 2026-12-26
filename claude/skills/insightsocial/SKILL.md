@@ -6,7 +6,7 @@ license: MIT
 argument-hint: [what social data you need]
 metadata:
   author: InsightSocial
-  version: "0.5.3"
+  version: "0.5.4"
 ---
 
 # InsightSocial - Claude plugin
@@ -48,7 +48,7 @@ This plugin connects Claude to the hosted InsightSocial MCP server, `https://api
 
 If the tools below are not available, ask your human to connect InsightSocial from Claude's connector settings, then continue.
 
-Every new account gets **10 free calls**, once: any call that would be charged and whose hold is 100 credits or less comes back with `free_call: true` and `credits_used: 0`. After that, every data call spends credits. The free plan carries 500 credits a month, one pool shared with InsightSocial extension exports. Pro carries 10,000 API credits a month, separate from its unlimited extension exports. Packs top up and never expire (https://www.insightsocial.app/pricing?utm_source=agent-skill).
+Every new account gets **10 free calls**, once: any call that would be charged and whose hold is 20 credits or less comes back with `free_call: true` and `credits_used: 0`. After that, every data call spends credits. The free plan carries 500 credits a month, one pool shared with InsightSocial extension exports. Pro carries 10,000 API credits a month, separate from its unlimited extension exports. Packs top up and never expire (https://www.insightsocial.app/pricing?utm_source=agent-skill).
 
 ## 2. Tools
 
