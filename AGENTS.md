@@ -15,16 +15,19 @@ When the API changes, update the docs first, deploy them, then sync `skills/insi
 Never write a path, parameter, price or limit into a skill that the catalogue or docs do not
 state today. Never name an upstream data provider.
 
-When a skill's content changes, bump the version in all five places together:
-`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`,
-`gemini-extension.json`, and `metadata.version` in each `SKILL.md`.
+The Claude plugin is the `claude/` folder, and that folder alone is what we submit to the Claude
+directory. It ships its own skill, `claude/skills/insightsocial/`: the same workflow through the hosted
+MCP tools only, signed in with OAuth. Nothing in `claude/` may mention an API key, an environment
+variable, the CLI or a shell command, and it holds only Markdown, JSON, the icon and the licence, or the
+directory refuses it. When the shared skill changes, carry the change into it by hand.
+
+When a skill's content changes, bump the version in the four manifests together:
+`claude/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json` and
+`gemini-extension.json`, plus `metadata.version` in the `SKILL.md` that changed. The plugin's skill must
+carry the manifest version; the shared skill's version moves with the CLI copy.
 
 Run the check before handing off changes. It checks the manifests agree, and that every `/v1/...`
 path and every insightsocial.app link a skill names is live today. It lives inline in
-`.github/workflows/check.yml`, because the Claude directory refuses script files in this repository
-(we are not a Verified organization). Run it locally from the repository root:
+`.github/workflows/check.yml`. Run it locally from the repository root:
 
     sed -n "/python3 - <<'PY'/,/^ *PY$/{//!p;}" .github/workflows/check.yml | sed 's/^          //' | python3 -
-
-Keep this repository free of scripts, `allowed-tools` lines and other non-Markdown/JSON/YAML files,
-or the Claude directory refuses the plugin.

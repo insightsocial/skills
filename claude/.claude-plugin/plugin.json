@@ -1,8 +1,8 @@
 {
   "name": "insightsocial",
   "displayName": "InsightSocial",
-  "description": "Public data from 106 platforms through one API: TikTok, LinkedIn, X/Twitter, YouTube, Reddit, Bluesky, Douyin, Xiaohongshu, Weibo and other social networks, plus Amazon, Google Play, the App Store, Trustpilot, Yelp, Tripadvisor, Airbnb, job boards, Zillow, GitHub, Hacker News, Product Hunt, Yahoo Finance, Google Trends and more. Profiles, posts, comments, followers, reviews, search, ads and transcripts as clean JSON. One key, one credit balance, priced per call, failed calls free.",
-  "version": "0.5.2",
+  "description": "Public data from 106 platforms through one API: TikTok, LinkedIn, X/Twitter, YouTube, Reddit, Bluesky, Douyin, Xiaohongshu, Weibo and other social networks, plus Amazon, Google Play, the App Store, Trustpilot, Yelp, Tripadvisor, Airbnb, job boards, Zillow, GitHub, Hacker News, Product Hunt, Yahoo Finance, Google Trends and more. Profiles, posts, comments, followers, reviews, search, ads and transcripts as clean JSON. One account, one credit balance, priced per call, failed calls free.",
+  "version": "0.5.3",
   "author": {
     "name": "InsightSocial",
     "email": "support@insightsocial.app",
@@ -19,8 +19,7 @@
     "youtube",
     "data",
     "api",
-    "mcp",
-    "cli"
+    "mcp"
   ],
   "skills": [
     "./skills/insightsocial"

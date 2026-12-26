@@ -19,8 +19,6 @@ jobs:
       - name: validate skills
         env:
           FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
-        # Inline, not a script file: the Claude directory refuses scripts in a
-        # plugin repository from an organization it has not verified.
         run: |
           python3 - <<'PY'
           """Validate the published InsightSocial skills against the manifests and the live API."""
@@ -37,7 +35,9 @@ jobs:
 
 
           ROOT = Path.cwd().resolve()
-          PLUGIN_MANIFEST = ROOT / ".claude-plugin" / "plugin.json"
+          PLUGIN_ROOT = ROOT / "claude"
+          PLUGIN_MANIFEST = PLUGIN_ROOT / ".claude-plugin" / "plugin.json"
+          SHARED_SKILL = ROOT / "skills" / "insightsocial" / "SKILL.md"
           MARKETPLACE_MANIFEST = ROOT / ".claude-plugin" / "marketplace.json"
           CURSOR_MANIFEST = ROOT / ".cursor-plugin" / "plugin.json"
           GEMINI_MANIFEST = ROOT / "gemini-extension.json"
@@ -95,7 +95,7 @@ jobs:
               marketplace = load_json(MARKETPLACE_MANIFEST)
               metadata = marketplace.get("metadata")
               versions = {
-                  ".claude-plugin/plugin.json": plugin.get("version"),
+                  "claude/.claude-plugin/plugin.json": plugin.get("version"),
                   ".claude-plugin/marketplace.json": metadata.get("version") if isinstance(metadata, dict) else None,
                   ".cursor-plugin/plugin.json": load_json(CURSOR_MANIFEST).get("version"),
                   "gemini-extension.json": load_json(GEMINI_MANIFEST).get("version"),
@@ -113,11 +113,11 @@ jobs:
               for raw_path in skills:
                   if not isinstance(raw_path, str):
                       fail("plugin manifest skill paths must be strings")
-                  path = (ROOT / raw_path).resolve()
+                  path = (PLUGIN_ROOT / raw_path).resolve()
                   try:
-                      path.relative_to(ROOT)
+                      path.relative_to(PLUGIN_ROOT)
                   except ValueError:
-                      fail(f"manifest skill path escapes the repository: {raw_path}")
+                      fail(f"manifest skill path escapes the plugin folder: {raw_path}")
                   skill_file = path / "SKILL.md"
                   if not skill_file.is_file():
                       fail(f"manifest-listed skill does not exist: {raw_path}/SKILL.md")
@@ -148,7 +148,7 @@ jobs:
           def main() -> None:
               version = check_versions()
               skill_files = manifest_skill_paths()
-              for path in skill_files:
+              for path in [*skill_files, SHARED_SKILL]:
                   frontmatter, _ = split_frontmatter(path, path.read_text())
                   # An unquoted value containing ": " is invalid YAML; strict loaders
                   # (npx skills) then report "No valid skills found" with no other hint.
@@ -159,15 +159,28 @@ jobs:
                   for key in ("name", "description", "when_to_use"):
                       if not frontmatter_value(frontmatter, key):
                           fail(f"{path.relative_to(ROOT)} frontmatter is missing {key}")
-                  if frontmatter_value(frontmatter, "version") != version:
+                  # The shared skill versions with its copy in the CLI, compared below.
+                  if path != SHARED_SKILL and frontmatter_value(frontmatter, "version") != version:
                       fail(f"{path.relative_to(ROOT)} metadata.version must be {version}")
 
-              published = sorted((ROOT / "skills").rglob("*.md")) + [ROOT / "README.md"]
+              plugin_docs = sorted(PLUGIN_ROOT.rglob("*.md"))
+              published = sorted((ROOT / "skills").rglob("*.md")) + plugin_docs + [ROOT / "README.md"]
               texts = {path: path.read_text() for path in published}
               for path, text in texts.items():
                   for label, pattern in FORBIDDEN.items():
                       if pattern.search(text):
                           fail(f"{path.relative_to(ROOT)} contains {label}")
+
+              # The Claude directory scans the claude/ folder and refuses a plugin that reads a
+              # credential from the user's machine or ships anything but plain documents.
+              for path in sorted(p for p in PLUGIN_ROOT.rglob("*") if p.is_file()):
+                  name = path.relative_to(ROOT)
+                  if path.name in ("CLAUDE.md", "AGENTS.md") or (path.suffix not in (".md", ".json", ".png") and path.name != "LICENSE"):
+                      fail(f"{name} is not allowed in the Claude plugin folder")
+                  if path.suffix == ".png":
+                      continue
+                  if re.search(r"API_KEY|isk_|x-api-key|\$\{?[A-Z_]{3,}|\bnpx\b|\bcurl\b", path.read_text()):
+                      fail(f"{name} mentions a local credential or a shell command")
 
               if os.environ.get("SKIP_LIVE_CHECKS"):
                   print(f"skills checks passed offline ({len(skill_files)} skill, v{version})")
